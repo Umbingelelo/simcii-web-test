@@ -1,5 +1,7 @@
 // SIMCII · home — comportamiento (módulo ES, sin build).
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Eventos para Google Tag Manager (las etiquetas GA4 leen estos parámetros; ver assets/medicion.js)
+const mide = (event, params) => (window.dataLayer ||= []).push({ event, ...params });
 const enVista = (el, fn, rootMargin = '0px') => {
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); fn(); } }, { rootMargin });
   io.observe(el);
@@ -171,7 +173,7 @@ async function montarTerritorio(fig) {
   let sel = null, manual = false;
   const elegir = (pt, porUsuario) => {
     sel = pt;
-    if (porUsuario) { manual = true; ficha.setAttribute('aria-live', 'polite'); }
+    if (porUsuario) { manual = true; ficha.setAttribute('aria-live', 'polite'); mide('mapa_interaccion', { mapa_tipo: '3d', mapa_elemento: pt.nombre }); }
     for (const q of puntos) {
       q.btn.setAttribute('aria-pressed', String(q === pt));
       q.chip.setAttribute('aria-pressed', String(q === pt));
@@ -575,12 +577,14 @@ async function initMap() {
   };
   const elige = (id, mover) => {
     elegida = id;
+    if (mover) mide('mapa_interaccion', { mapa_tipo: 'mapbox', mapa_elemento: id });
     const s = ESTACIONES.find((x) => x.id === id);
     if (s.zona !== zona) ponZona(s.zona, false);
     pintaLista(); pintaMarcas(); pintaFicha();
     if (mover) { quieto(); map.flyTo({ center: [s.lng, s.lat], zoom: Math.max(map.getZoom(), 14.4), padding: relleno(), duration: reduce ? 0 : 1600, essential: true }); }
   };
   const eligeReclamo = (r) => {
+    mide('mapa_interaccion', { mapa_tipo: 'mapbox', mapa_elemento: `Reclamo ${r.id}` });
     elige(r.cerca, false);
     quieto();
     map.flyTo({ center: [r.lng, r.lat], zoom: 14.6, padding: relleno(), duration: reduce ? 0 : 1600, essential: true });
@@ -595,7 +599,10 @@ async function initMap() {
       map.flyTo({ ...ZONAS[k].vista, padding: relleno(), duration: reduce ? 0 : 2400, essential: true });
     }
   };
-  panel.querySelectorAll('[data-zona]').forEach((b) => b.addEventListener('click', () => { quieto(); ponZona(b.dataset.zona); }));
+  panel.querySelectorAll('[data-zona]').forEach((b) => b.addEventListener('click', () => {
+    mide('mapa_interaccion', { mapa_tipo: 'mapbox', mapa_elemento: `Zona ${b.dataset.zona}` });
+    quieto(); ponZona(b.dataset.zona);
+  }));
 
   // Giro lento de cámara hasta que la persona toque el mapa
   let girar = !reduce;
@@ -679,6 +686,9 @@ if (guia) {
   const L = lectura ? Object.fromEntries([...lectura.querySelectorAll('[data-l]')].map((el) => [el.dataset.l, el])) : null;
   error.id = 'guia-error';
   let actual = 0;
+  let empezada = false;
+  const PASOS = ['operacion', 'lecturas', 'escala', 'dolor', 'contacto'];
+  const FORM = 'demo_guiada';
 
   const valor = (nombre) => guia.querySelector(`input[name="${nombre}"]:checked`)?.value || '';
   const marcadas = () => [...guia.querySelectorAll('input[name="lecturas"]:checked')].map((i) => i.value);
@@ -709,12 +719,14 @@ if (guia) {
     L.dolor.textContent = dolor ? `Empezamos por ${NOMBRES.dolor[dolor]}.` : '';
   };
 
-  const falla = (msg, campo) => {
+  const falla = (msg, campo, tipo = 'validacion') => {
     error.textContent = msg;
     error.hidden = false;
+    mide('demo_error', { form_id: FORM, error_tipo: tipo, paso_numero: actual + 1 });
     if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.setAttribute('aria-describedby', 'guia-error'); campo.focus(); }
   };
   const ir = (n, enfocar = true) => {
+    if (n > actual) mide('demo_paso', { form_id: FORM, paso_numero: n + 1, paso_nombre: PASOS[n] });
     actual = n;
     pasos.forEach((p, i) => { p.hidden = i !== n; });
     cuenta.textContent = `Paso ${n + 1} de ${pasos.length}`;
@@ -736,6 +748,7 @@ if (guia) {
   siguiente.addEventListener('click', avanza);
   atras.addEventListener('click', () => ir(actual - 1));
   guia.addEventListener('change', (ev) => {
+    if (!empezada) { empezada = true; mide('demo_inicio', { form_id: FORM }); }
     error.hidden = true;
     pinta();
     // la primera pregunta tiene una sola respuesta: avanza sola
@@ -762,6 +775,10 @@ if (guia) {
       const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) });
       const res = await r.json().catch(() => ({}));
       if (!r.ok || !res.ok) throw new Error(res.error || 'No se pudo enviar. Intenta nuevamente.');
+      mide('generate_lead', {
+        form_id: FORM, industria: datos.industria, lecturas: datos.lecturas.join(','),
+        sitios: datos.sitios, estaciones: datos.estaciones, dolor: datos.dolor,
+      });
       const ok = document.createElement('div');
       ok.className = 'form-ok';
       ok.setAttribute('role', 'status');
@@ -771,7 +788,7 @@ if (guia) {
     } catch (err) {
       enviar.disabled = false;
       enviar.textContent = 'Solicitar una demo';
-      falla(err.message && err.message !== 'Failed to fetch' ? err.message : 'Sin conexión. Intenta nuevamente.');
+      falla(err.message && err.message !== 'Failed to fetch' ? err.message : 'Sin conexión. Intenta nuevamente.', null, 'envio');
     }
   });
   ir(0, false);
