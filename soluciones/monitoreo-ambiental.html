@@ -79,6 +79,21 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "¿Qué es el monitoreo ambiental?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Es la medición sistemática de variables del entorno —calidad del aire, ruido, agua, meteorología, suelo o biodiversidad— para conocer su estado, detectar cambios y verificar que una operación se mantiene dentro de los límites que le fijan la norma y su Resolución de Calificación Ambiental." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué diferencia hay entre monitoreo continuo y monitoreo por campañas?",
+            "acceptedAnswer": { "@type": "Answer", "text": "El monitoreo continuo usa estaciones que registran de forma automática cada pocos minutos, habitual en material particulado, gases, ruido y meteorología. El monitoreo por campañas toma muestras en fechas programadas y es la regla en calidad de aguas, suelos y biodiversidad. SIMCII recibe ambos en un mismo modelo de datos." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿SIMCII envía los informes al Sistema de Seguimiento Ambiental de la SMA?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. El envío lo hace el titular por el sistema de la Superintendencia del Medio Ambiente. SIMCII deja los datos, los umbrales y la evidencia de cada informe ordenados y a la vista antes del plazo, para prepararlo sin reconstruirlo." }
+          },
+          {
+            "@type": "Question",
             "name": "¿Qué parámetros ambientales puede monitorear SIMCII?",
             "acceptedAnswer": { "@type": "Answer", "text": "SIMCII integra estaciones de monitoreo y sus parámetros (calidad de aire, agua, ruido, meteorología, entre otros) y los normaliza en KPIs y un score ambiental de 0 a 100 por territorio, con series históricas y alertas por desviación y por ausencia de dato." }
           },
@@ -135,6 +150,24 @@
     <p><strong>SIMCII</strong> es una plataforma de monitoreo ambiental que consolida estaciones, parámetros y mediciones en un solo lugar. Cada territorio se lee en un <strong>score de 0 a 100</strong>, con series históricas, alertas por desviación y por ausencia de dato, y evidencia trazable: datos con fuente y fecha, no intuiciones.</p>
     <figure class="page-hero"><img src="/assets/img/monitoreo-ambiental.webp" alt="Estación de monitoreo de calidad del aire con sensores meteorológicos en un entorno semiárido de Chile" width="1600" height="900" fetchpriority="high" decoding="async" /></figure>
 
+    <h2>Qué es el monitoreo ambiental</h2>
+    <p>El monitoreo ambiental es la medición sistemática de variables del entorno —calidad del aire, ruido, agua, meteorología, suelo o biodiversidad— para conocer su estado, detectar cambios y verificar que una operación se mantiene dentro de los límites que le fijan la norma y su <a href="/guias/que-es-una-rca">Resolución de Calificación Ambiental</a>. No es una medición aislada: es una serie en el tiempo, con puntos, métodos y frecuencias definidos de antemano, que permite comparar lo que pasa hoy con la línea de base y con lo comprometido.</p>
+    <p>Hay dos formas de medir. El <strong>monitoreo continuo</strong> usa estaciones que registran de forma automática, cada pocos minutos, y es habitual en material particulado, gases, ruido y meteorología. El <strong>monitoreo por campañas</strong> toma muestras en fechas programadas —mensuales, trimestrales o estacionales— y es la regla en calidad de aguas, suelos, sedimentos y biodiversidad. Una operación típica combina ambos, y ahí empieza el problema: dos ritmos, varios proveedores y formatos distintos para responder una misma pregunta.</p>
+
+    <h2>Tipos de monitoreo ambiental y qué se mide</h2>
+    <table>
+      <thead><tr><th>Componente</th><th>Qué se mide habitualmente</th><th>Forma de medir</th></tr></thead>
+      <tbody>
+        <tr><td>Calidad del aire</td><td>MP10, MP2,5, SO₂, NO₂, O₃ y CO</td><td>Continuo, en estaciones</td></tr>
+        <tr><td>Ruido</td><td>Nivel de presión sonora en dB(A), de día y de noche, en los receptores cercanos</td><td>Continuo o por campañas</td></tr>
+        <tr><td>Meteorología</td><td>Velocidad y dirección del viento, temperatura, humedad y precipitación</td><td>Continuo</td></tr>
+        <tr><td>Agua superficial y subterránea</td><td>Caudal, nivel freático, pH, conductividad, metales y sólidos</td><td>Continuo (caudal y nivel) y campañas de laboratorio</td></tr>
+        <tr><td>Suelo, sedimentos y biodiversidad</td><td>Metales en suelo y sedimentos, flora, fauna y vegetación</td><td>Campañas</td></tr>
+        <tr><td>Vibraciones y emisiones</td><td>Velocidad de partícula y emisiones en chimenea</td><td>Continuo o por campañas, según la fuente</td></tr>
+      </tbody>
+    </table>
+    <p>SIMCII recibe los dos tipos de dato en un mismo modelo: las series continuas llegan por <a href="/soluciones/telemetria-ambiental">telemetría ambiental</a> y las campañas desde informes de laboratorio o planillas, cada valor con su unidad, su punto de medición y su fecha.</p>
+
     <h2>Qué hace la plataforma de monitoreo</h2>
     <ul>
       <li><strong>Estaciones y parámetros</strong>: integra la infraestructura de medición existente (aire, agua, ruido, meteorología y otros parámetros según la operación).</li>
@@ -148,12 +181,38 @@
     <p>La diferencia entre un visualizador y un sistema de seguimiento ambiental está en lo que ocurre después del gráfico. SIMCII guarda el histórico completo con fuente y fecha, compara cada parámetro contra su umbral, avisa cuando algo cambia y deja ese mismo dato disponible para acreditar un compromiso o responder una consulta. El seguimiento no termina cuando el dato se dibuja: termina cuando alguien puede actuar sobre él y demostrar después qué hizo.</p>
     <p>En la práctica, SIMCII ordena el plan de seguimiento de su proyecto: qué variable se mide, dónde, con qué frecuencia, contra qué límite y quién responde. Si necesita repasar cómo se estructura ese plan y qué exige la autoridad, revise la guía <a href="/guias/plan-de-seguimiento-ambiental">plan de seguimiento ambiental: qué es y cómo gestionarlo</a>.</p>
 
+    <h2>Monitoreo ambiental en Chile: RCA, normas y Superintendencia</h2>
+    <p>En Chile, lo que una operación debe medir sale principalmente de su RCA: el <a href="/guias/plan-de-seguimiento-ambiental">plan de seguimiento de las variables ambientales</a> fija qué variables, en qué puntos, con qué frecuencia y contra qué límites. Esos límites se apoyan en las normas de calidad —por ejemplo, las normas primarias de calidad del aire para MP10 y MP2,5— y en las normas de emisión, como la de ruido para fuentes fijas (D.S. N° 38 de 2011 del Ministerio del Medio Ambiente).</p>
+    <p>La Superintendencia del Medio Ambiente (SMA) fiscaliza ese cumplimiento. Su Resolución Exenta N° 223 de 2015 define el contenido de los informes de seguimiento ambiental y su envío por el <strong>Sistema de Seguimiento Ambiental</strong> de la SMA; cuando la normativa lo exige, las mediciones las hace una Entidad Técnica de Fiscalización Ambiental (ETFA) autorizada. SIMCII no reemplaza ninguno de esos roles: el titular sigue enviando sus informes y la ETFA sigue midiendo. Lo que cambia es que los datos, los umbrales y la evidencia de cada informe están ordenados y a la vista antes del plazo, no reconstruidos la semana anterior.</p>
+
     <h2>Desviación frente a ausencia de dato</h2>
     <p>Un monitoreo confiable distingue dos problemas distintos. La <strong>desviación</strong> ocurre cuando una medición supera o se acerca al umbral definido: hay dato, y el dato dice que algo cambió. La <strong>ausencia de dato</strong> ocurre cuando una estación deja de reportar o un informe no llega en su plazo: no hay dato, y eso también es un riesgo, porque un compromiso de seguimiento sin registro es un compromiso sin respaldo. SIMCII alerta ambos casos por separado, con su responsable.</p>
     <p>Decimos con claridad lo que la plataforma no hace: <strong>SIMCII no predice</strong> incidentes ni conflictos. Detecta desviaciones contra umbral y ausencia de dato, con evidencia, para que el equipo actúe a tiempo y pueda demostrar después qué hizo.</p>
 
     <h2>Software, no servicios de monitoreo ambiental en terreno</h2>
     <p>Si busca servicios de monitoreo ambiental (muestreo, análisis de laboratorio, operación de estaciones), SIMCII no los reemplaza: trabaja junto a la consultora o el laboratorio que mide. Ellos generan el dato; SIMCII lo recibe, lo valida contra umbrales, lo relaciona con el compromiso correspondiente y lo deja listo para reporte. Así, la operación tiene una sola plataforma de cumplimiento ambiental aunque trabaje con varios proveedores de medición.</p>
+
+    <h2>Planillas o software de monitoreo ambiental</h2>
+    <table>
+      <thead><tr><th>Pregunta</th><th>Con planillas</th><th>Con SIMCII</th></tr></thead>
+      <tbody>
+        <tr><td>¿Cuándo se ve que un parámetro superó el umbral?</td><td>Al consolidar el mes</td><td>Cuando ocurre, con alerta a su responsable</td></tr>
+        <tr><td>¿Una estación dejó de reportar?</td><td>Se nota al armar el informe</td><td>Alerta por ausencia de dato</td></tr>
+        <tr><td>¿De dónde salió este valor?</td><td>Depende de quién armó la planilla</td><td>Fuente, estación y fecha en cada dato</td></tr>
+        <tr><td>¿Qué compromiso respalda?</td><td>Hay que buscarlo en la RCA</td><td>El dato está vinculado al compromiso</td></tr>
+        <tr><td>¿Cuánto toma el informe?</td><td>Días de recopilación</td><td>Sale de la misma base, por audiencia</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Cómo implementar un sistema de monitoreo ambiental</h2>
+    <ol>
+      <li><strong>Inventario de fuentes</strong>: estaciones, proveedores, laboratorios y planillas que hoy generan datos, y cómo los entregan.</li>
+      <li><strong>Umbrales y compromisos</strong>: para cada variable, el límite que aplica —normativo, de la RCA o interno— y el compromiso que respalda.</li>
+      <li><strong>Integración</strong>: conexión automática donde hay telemetría; carga validada de planillas e informes donde no la hay.</li>
+      <li><strong>Alertas con responsable</strong>: quién recibe cada alerta, con qué anticipación y a quién se escala si no hay acción.</li>
+      <li><strong>Lectura y reporte</strong>: scores por territorio para la gestión diaria e informes por audiencia para la autoridad, la comunidad y el directorio.</li>
+    </ol>
+    <p>Con SIMCII, el levantamiento toma de una a dos semanas, la integración de la tercera a la quinta, y la operación parte desde la sexta con un jefe de proyecto dedicado como contraparte.</p>
 
     <h2>De la medición al cumplimiento y la reportabilidad</h2>
     <p>El equipo ambiental deja de consolidar planillas: los datos llegan a SIMCII, se normalizan y quedan disponibles para sostenibilidad, asuntos públicos y gerencia en el mismo lugar donde se gestionan los compromisos RCA, con la <a href="/soluciones/cumplimiento-rca">plataforma de cumplimiento ambiental</a>, y el <a href="/soluciones/relacionamiento-comunitario">relacionamiento comunitario</a>. Los informes por audiencia (autoridad, directorio, comunidad) salen de la misma base; vea cómo funciona la <a href="/soluciones/reportabilidad-ambiental">plataforma de reportabilidad ambiental</a>. La conversación con comunidades y autoridades parte de la misma evidencia.</p>
@@ -163,6 +222,9 @@
 
     <h2>Preguntas frecuentes</h2>
     <section class="page-faq">
+      <div><h3>¿Qué es el monitoreo ambiental?</h3><p>Es la medición sistemática de variables del entorno —calidad del aire, ruido, agua, meteorología, suelo o biodiversidad— para conocer su estado, detectar cambios y verificar que una operación se mantiene dentro de los límites que le fijan la norma y su Resolución de Calificación Ambiental.</p></div>
+      <div><h3>¿Qué diferencia hay entre monitoreo continuo y monitoreo por campañas?</h3><p>El monitoreo continuo usa estaciones que registran de forma automática cada pocos minutos, habitual en material particulado, gases, ruido y meteorología. El monitoreo por campañas toma muestras en fechas programadas y es la regla en calidad de aguas, suelos y biodiversidad. SIMCII recibe ambos en un mismo modelo de datos.</p></div>
+      <div><h3>¿SIMCII envía los informes al Sistema de Seguimiento Ambiental de la SMA?</h3><p>No. El envío lo hace el titular por el sistema de la Superintendencia del Medio Ambiente. SIMCII deja los datos, los umbrales y la evidencia de cada informe ordenados y a la vista antes del plazo, para prepararlo sin reconstruirlo.</p></div>
       <div><h3>¿Qué parámetros ambientales puede monitorear SIMCII?</h3><p>SIMCII integra estaciones de monitoreo y sus parámetros (calidad de aire, agua, ruido, meteorología, entre otros) y los normaliza en KPIs y un score ambiental de 0 a 100 por territorio, con series históricas y alertas por desviación y por ausencia de dato.</p></div>
       <div><h3>¿SIMCII presta servicios de monitoreo ambiental o toma muestras?</h3><p>No. SIMCII es software: la medición en terreno la hacen su equipo, su consultora o su laboratorio. SIMCII recibe esos datos, los ordena con fuente y fecha, los compara contra umbrales y los deja listos para seguimiento y reporte.</p></div>
       <div><h3>¿SIMCII reemplaza a las estaciones de monitoreo existentes?</h3><p>No. SIMCII es la capa de lectura: se conecta a la infraestructura de medición existente y consolida sus datos en una sola plataforma comparable, con evidencia y fecha por cada dato.</p></div>
@@ -174,13 +236,94 @@
     <div class="page-cta" id="demo">
       <h2 style="margin-top:0;">Vea su territorio en un score</h2>
       <p>Demo con datos de ejemplo, sin compromiso.</p>
-      <form class="page-form" data-demo-form novalidate>
-        <label for="demo-email">Correo corporativo</label>
-        <input id="demo-email" type="email" placeholder="tu@empresa.cl" required autocomplete="email" />
-        <button type="submit">Solicitar demo</button>
+      <form class="guia" data-guia novalidate>
+        <div class="guia-cab">
+          <span data-guia-cuenta>Paso 1 de 5</span>
+          <span class="guia-barra" aria-hidden="true"><i data-guia-barra></i></span>
+        </div>
+
+        <fieldset class="guia-paso" data-paso>
+          <legend>¿En qué tipo de operación trabajas?</legend>
+          <div class="opciones">
+            <label><input type="radio" name="industria" value="mineria" /><span>Minería</span></label>
+            <label><input type="radio" name="industria" value="energia" /><span>Energía y renovables</span></label>
+            <label><input type="radio" name="industria" value="salmonicultura" /><span>Salmonicultura</span></label>
+            <label><input type="radio" name="industria" value="forestal" /><span>Forestal</span></label>
+            <label><input type="radio" name="industria" value="inmobiliario" /><span>Inmobiliario</span></label>
+            <label><input type="radio" name="industria" value="sanitarias" /><span>Sanitarias</span></label>
+            <label><input type="radio" name="industria" value="desalinizacion" /><span>Desalinización</span></label>
+            <label><input type="radio" name="industria" value="carreteras" /><span>Carreteras</span></label>
+            <label><input type="radio" name="industria" value="puertos" /><span>Puertos</span></label>
+            <label><input type="radio" name="industria" value="municipio" /><span>Municipio</span></label>
+            <label><input type="radio" name="industria" value="publico" /><span>Sector público</span></label>
+            <label><input type="radio" name="industria" value="otra" /><span>Otra</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="guia-paso" data-paso hidden>
+          <legend>¿Qué te gustaría ver en un solo lugar?</legend>
+          <p class="guia-ayuda">Marca todo lo que aplique. Con eso armamos la demo.</p>
+          <div class="opciones">
+            <label><input type="checkbox" name="lecturas" value="aire" /><span>Aire</span></label>
+            <label><input type="checkbox" name="lecturas" value="ruido" /><span>Ruido</span></label>
+            <label><input type="checkbox" name="lecturas" value="agua" /><span>Agua</span></label>
+            <label><input type="checkbox" name="lecturas" value="meteo" /><span>Meteorología</span></label>
+            <label><input type="checkbox" name="lecturas" value="comunidad" /><span>Comunidad y reclamos</span></label>
+            <label><input type="checkbox" name="lecturas" value="rca" /><span>Compromisos RCA</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="guia-paso" data-paso hidden>
+          <legend>¿Qué tan grande es el territorio?</legend>
+          <p class="guia-sub">Faenas, proyectos o sectores</p>
+          <div class="opciones opciones-fila">
+            <label><input type="radio" name="sitios" value="1" /><span>Uno</span></label>
+            <label><input type="radio" name="sitios" value="2-5" /><span>De 2 a 5</span></label>
+            <label><input type="radio" name="sitios" value="6+" /><span>Más de 5</span></label>
+          </div>
+          <p class="guia-sub">Estaciones de monitoreo que ya tienes</p>
+          <div class="opciones opciones-fila">
+            <label><input type="radio" name="estaciones" value="0" /><span>Ninguna</span></label>
+            <label><input type="radio" name="estaciones" value="1-5" /><span>De 1 a 5</span></label>
+            <label><input type="radio" name="estaciones" value="6-20" /><span>De 6 a 20</span></label>
+            <label><input type="radio" name="estaciones" value="20+" /><span>Más de 20</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="guia-paso" data-paso hidden>
+          <legend>¿Qué te quita más tiempo hoy?</legend>
+          <div class="opciones opciones-lista">
+            <label><input type="radio" name="dolor" value="planillas" /><span>Juntar datos de planillas que llegan tarde</span></label>
+            <label><input type="radio" name="dolor" value="reclamos" /><span>Cruzar los reclamos con lo que miden las estaciones</span></label>
+            <label><input type="radio" name="dolor" value="rca" /><span>Seguir compromisos RCA y su evidencia</span></label>
+            <label><input type="radio" name="dolor" value="reportes" /><span>Preparar reportes para la comunidad o la autoridad</span></label>
+          </div>
+          <label class="campo" for="g-mensaje">Si quieres, cuéntanos más <span>(opcional)</span></label>
+          <textarea id="g-mensaje" name="mensaje" rows="3" maxlength="800" placeholder="Por ejemplo: tenemos 3 estaciones de MP10 y los reclamos llegan por WhatsApp."></textarea>
+        </fieldset>
+
+        <fieldset class="guia-paso" data-paso hidden>
+          <legend>¿A quién le escribimos?</legend>
+          <label class="campo" for="g-nombre">Nombre</label>
+          <input id="g-nombre" name="nombre" type="text" autocomplete="name" maxlength="120" />
+          <label class="campo" for="g-empresa">Organización</label>
+          <input id="g-empresa" name="empresa" type="text" autocomplete="organization" maxlength="120" />
+          <label class="campo" for="email">Correo de trabajo</label>
+          <input id="email" name="email" type="email" placeholder="tu@empresa.cl" required autocomplete="email" maxlength="200" />
+          <label class="campo" for="g-telefono">Teléfono <span>(opcional, si prefieres que te llamemos)</span></label>
+          <input id="g-telefono" name="telefono" type="tel" autocomplete="tel" maxlength="40" />
+          <p class="guia-ayuda">Usamos estos datos sólo para coordinar la demo.</p>
+        </fieldset>
+
         <p class="form-error" data-form-error hidden></p>
-        <p class="form-note"><span class="dot dot-ok"></span> Respondemos en 24 h hábiles</p>
+        <div class="guia-nav">
+          <button class="btn btn-2" type="button" data-atras hidden>Atrás</button>
+          <button class="btn btn-1" type="button" data-siguiente>Siguiente</button>
+          <button class="btn btn-1" type="submit" data-enviar hidden>Solicitar una demo</button>
+        </div>
+        <p class="guia-ayuda">Respondemos en 24 horas hábiles.</p>
       </form>
+
     </div>
   </main>
 
@@ -236,6 +379,6 @@
       <a href="/">simcii.ai</a>
     </div>
   </footer>
-  <script src="/assets/pages.js" defer></script>
+  <script type="module" src="/assets/guia.js"></script>
 </body>
 </html>

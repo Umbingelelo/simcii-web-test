@@ -93,30 +93,57 @@ img { max-width: 100%; height: auto; display: block; }
 /* ---------- demo ---------- */
 .page-cta { background: var(--sf); border: 1px solid var(--ln); border-radius: 2px; padding: clamp(28px, 4vw, 44px); margin-top: 64px; }
 .page-cta h2 { margin-bottom: 8px; }
-.page-form { display: grid; gap: 12px; max-width: 440px; margin-top: 24px; }
-.page-form label { font-size: 14px; color: var(--mu); }
-.page-form input[type=email] {
-  width: 100%; min-height: 52px; padding: 0 16px; border-radius: 2px;
-  background: var(--bg); border: 1px solid var(--ln2); color: var(--tx); font: inherit; outline: none;
+/* demo guiada: mismo formulario que la home (assets/guia.js), dentro del bloque .page-cta */
+.guia { display: grid; gap: 16px; margin-top: 28px; }
+.guia-cab { display: grid; gap: 8px; font-size: 13px; color: var(--mu); }
+.guia-barra { display: block; height: 3px; background: var(--ln); }
+.guia-barra i { display: block; height: 100%; width: 20%; background: var(--tx); transition: width .35s var(--ease); }
+.guia-paso { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 12px; animation: pista .35s var(--ease) both; }
+.guia-paso legend { font-stretch: 72%; font-weight: 700; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.1; margin-bottom: 12px; padding: 0; color: var(--tx); }
+.page-main .guia-ayuda { font-size: 14px; }
+.page-main .guia-sub { font-size: 14px; color: var(--tx); margin-top: 6px; }
+@keyframes pista { from { opacity: 0; transform: translateY(6px); } }
+.opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.opciones-lista { display: grid; }
+.opciones label { position: relative; cursor: pointer; }
+.opciones input { position: absolute; opacity: 0; pointer-events: none; }
+.opciones span {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 14px;
+  border: 1px solid var(--ln2); border-radius: 2px; font-size: 15px; color: var(--tx);
+  transition: border-color .15s var(--ease), background-color .15s var(--ease);
 }
-.page-form input[type=email]::placeholder { color: #8A8D88; }
-.page-form input[type=email]:focus { border-color: var(--ac); box-shadow: 0 0 0 1px var(--ac); }
-.page-form button {
-  min-height: 48px; padding: 0 22px; border: 1px solid var(--tx); border-radius: 2px; cursor: pointer;
-  background: var(--tx); color: var(--bg); font: 600 16px "Archivo", sans-serif;
-  transition: background-color .18s var(--ease);
+.opciones input[type="checkbox"] + span::before { content: ""; flex: none; width: 12px; height: 12px; border: 1px solid var(--mu); }
+.opciones input[type="checkbox"]:checked + span::before { background: var(--bg); border-color: var(--bg); box-shadow: inset 0 0 0 2px var(--tx); }
+.opciones label:hover span { border-color: var(--tx); }
+.opciones input:checked + span { background: var(--tx); color: var(--bg); border-color: var(--tx); }
+.opciones input:focus-visible + span { outline: 2px solid var(--ac); outline-offset: 2px; }
+.guia .campo { font-size: 14px; color: var(--mu); margin-top: 4px; }
+.guia .campo span { color: #8A8D88; }
+.guia input[type="text"], .guia input[type="email"], .guia input[type="tel"], .guia textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 2px;
+  background: var(--bg); border: 1px solid var(--ln2); color: var(--tx); font: inherit;
 }
-.page-form button:hover:not(:disabled) { background: #FFFFFF; }
-.page-form button:disabled { opacity: .6; cursor: progress; }
-.page-form .form-note { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--mu); }
-.page-form .form-error { display: flex; align-items: baseline; gap: 8px; font-size: 14px; color: var(--err); }
-.page-form .form-error::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--err); }
-.page-form .form-error[hidden] { display: none; }
-.dot { width: 7px; height: 7px; flex: none; }
-.dot-ok { background: var(--ok); }
-.page-form-success { display: grid; gap: 6px; margin-top: 24px; max-width: 440px; padding: 22px; border: 1px solid var(--ln2); }
-.page-form-success .tag { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--mu); }
-.page-form-success .msg { font-stretch: 72%; font-weight: 700; font-size: 22px; }
+.guia textarea { resize: vertical; }
+.guia ::placeholder { color: #8A8D88; }
+.guia input:focus, .guia textarea:focus { outline: none; border-color: var(--ac); box-shadow: 0 0 0 1px var(--ac); }
+.guia input[aria-invalid="true"] { border-color: var(--err); }
+.guia-nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 22px; border-radius: 2px;
+  font-size: 16px; font-weight: 600; cursor: pointer; font-family: inherit;
+  transition: background-color .18s var(--ease), border-color .18s var(--ease);
+}
+.btn-1 { background: var(--tx); color: var(--bg); border: 1px solid var(--tx); }
+.btn-1:hover { background: #FFFFFF; border-color: #FFFFFF; }
+.btn-1:disabled { opacity: .6; cursor: progress; }
+.btn-2 { background: transparent; color: var(--tx); border: 1px solid var(--ln2); }
+.btn-2:hover { border-color: var(--tx); }
+.page-main .form-error { display: flex; gap: 8px; align-items: baseline; color: var(--err); font-size: 14px; }
+.form-error::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--err); }
+.form-error[hidden], .guia [hidden] { display: none; }
+.form-ok { display: grid; gap: 10px; margin-top: 8px; }
+.form-ok b { font-stretch: 72%; font-weight: 700; font-size: 28px; line-height: 1.1; color: var(--tx); }
 
 /* ---------- pie ---------- */
 .page-footer-full { border-top: 1px solid var(--ln); background: #15171A; padding: 72px var(--gut) 40px; }

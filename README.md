@@ -22,8 +22,8 @@ Eventos que llegan al `dataLayer`:
 
 | Evento | Parámetros | Origen |
 | --- | --- | --- |
-| `generate_lead` (evento clave) | `form_id`, `industria`, `lecturas`, `sitios`, `estaciones`, `dolor` | `site.js`, `pages.js` |
-| `demo_inicio`, `demo_paso`, `demo_error` | `form_id`, `paso_numero`, `paso_nombre`, `error_tipo` | `site.js`, `pages.js` |
+| `generate_lead` (evento clave) | `form_id`, `industria`, `lecturas`, `sitios`, `estaciones`, `dolor` | `guia.js` (demo guiada, igual en todas las páginas) |
+| `demo_inicio`, `demo_paso`, `demo_error` | `form_id`, `paso_numero`, `paso_nombre`, `error_tipo` | `guia.js` |
 | `cta_demo_click` | `cta_ubicacion`, `cta_texto` | `medicion.js` |
 | `contacto_email_click` (evento clave) | `cta_ubicacion` | `medicion.js` |
 | `select_content` | `content_type`, `content_id`, `cta_ubicacion` | `medicion.js` (enlaces a soluciones, industrias y guías) |

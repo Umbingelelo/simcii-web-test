@@ -1,5 +1,5 @@
 // SIMCII · medición: clics y Web Vitals al dataLayer de Google Tag Manager (GTM-PC4VTKB6).
-// Los formularios y los mapas empujan sus propios eventos desde site.js y pages.js.
+// La demo guiada empuja sus eventos desde guia.js y los mapas desde site.js.
 // Cada evento lleva todos sus parámetros para no heredar valores de un evento anterior.
 (function () {
   var dl = (window.dataLayer = window.dataLayer || []);
