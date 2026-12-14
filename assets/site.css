@@ -408,6 +408,11 @@ i.ok { background: var(--ok); } i.warn { background: var(--warn); } i.err { back
 .pie-grid ul a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
 .pie-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--ln); font-size: 13px; color: var(--mu); }
 .pie-legal a { color: var(--mu); }
+/* aviso de cookies (lo crea assets/medicion.js) */
+.cookies { position: fixed; z-index: 60; left: 16px; right: 16px; bottom: 16px; max-width: 760px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px 20px; background: var(--sf); border: 1px solid var(--ln2); border-radius: 2px; box-shadow: 0 12px 32px rgba(0, 0, 0, .35); }
+.cookies p { flex: 1 1 300px; font-size: 14px; color: var(--mu); }
+.cookies div { display: flex; gap: 8px; }
+.cookies-enlace { background: none; border: 0; padding: 0; font: inherit; color: var(--mu); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 /* ---------- responsivo ---------- */
 @media (max-width: 1100px) {

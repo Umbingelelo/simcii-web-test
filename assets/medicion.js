@@ -1,4 +1,5 @@
-// SIMCII · medición: clics y Web Vitals al dataLayer de Google Tag Manager (GTM-PC4VTKB6).
+// SIMCII · medición: clics y Web Vitals al dataLayer de Google Tag Manager (GTM-PC4VTKB6),
+// y el aviso de cookies que actualiza el modo de consentimiento.
 // La demo guiada empuja sus eventos desde guia.js y los mapas desde site.js.
 // Cada evento lleva todos sus parámetros para no heredar valores de un evento anterior.
 (function () {
@@ -51,4 +52,44 @@
     }, function () { /* CDN bloqueado (p. ej. bloqueador de anuncios): sin métricas, sin error */ });
   };
   if ('requestIdleCallback' in window) requestIdleCallback(vitals, { timeout: 3000 }); else setTimeout(vitals, 1500);
+
+  // Aviso de cookies. El fragmento de GTM en <head> parte con publicidad denegada y analítica concedida,
+  // y aplica la decisión guardada antes de cargar GTM; aquí sólo se pregunta y se guarda.
+  var CLAVE = 'simcii-cookies';
+  var CONSENTIMIENTO = {
+    si: { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' },
+    no: { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' },
+  };
+  var guardada = function () { try { return localStorage.getItem(CLAVE); } catch (e) { return null; } };
+  var aviso = null;
+  var decide = function (decision) {
+    try { localStorage.setItem(CLAVE, decision); } catch (e) { /* modo privado: vale sólo para esta visita */ }
+    window.gtag('consent', 'update', CONSENTIMIENTO[decision]);
+    aviso.remove();
+    aviso = null;
+  };
+  var pregunta = function () {
+    if (aviso) return;
+    aviso = document.createElement('section');
+    aviso.className = 'cookies';
+    aviso.setAttribute('aria-label', 'Cookies');
+    aviso.innerHTML = '<p>Usamos cookies de analítica para saber cómo se usa el sitio y mejorarlo. Si acepta, también usaremos cookies de publicidad para medir campañas.</p>'
+      + '<div><button type="button" class="btn btn-2" data-cookies="no">Rechazar</button><button type="button" class="btn btn-1" data-cookies="si">Aceptar</button></div>';
+    aviso.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-cookies]');
+      if (b) decide(b.dataset.cookies);
+    });
+    document.body.append(aviso);
+  };
+  if (!guardada()) pregunta();
+  // «Cookies» en el pie permite cambiar la decisión
+  var legal = document.querySelector('.pie-legal, .pff-legal');
+  if (legal) {
+    var enlace = document.createElement('button');
+    enlace.type = 'button';
+    enlace.className = 'cookies-enlace';
+    enlace.textContent = 'Cookies';
+    enlace.addEventListener('click', pregunta);
+    legal.append(enlace);
+  }
 })();

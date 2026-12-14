@@ -32,3 +32,5 @@ Eventos que llegan al `dataLayer`:
 | `web_vitals` | `metric_name`, `metric_value`, `metric_rating`, `metric_id` | `medicion.js` |
 
 Nunca se manda el correo, nombre ni teléfono del formulario. La definición del contenedor está en `tools/gtm/contenedor-simcii.json`: para cambiar etiquetas, edítalo, impórtalo en GTM (Administrador → Importar contenedor → Sobrescribir) y publica. Cada parámetro tiene su dimensión personalizada en GA4.
+
+Consentimiento: el fragmento de GTM declara publicidad denegada y analítica concedida por defecto, y aplica la decisión guardada en `localStorage` (`simcii-cookies`: `si` concede todo, `no` deniega también la analítica). El aviso de cookies y el enlace «Cookies» del pie para cambiar la decisión los crea `assets/medicion.js`.
