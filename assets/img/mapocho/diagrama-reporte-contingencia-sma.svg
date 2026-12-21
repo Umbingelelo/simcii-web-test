@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" role="img" aria-labelledby="t d">
+  <title id="t">Plazo para avisar una contingencia a la SMA</title>
+  <desc id="d">Desde que ocurre el evento, el titular tiene el plazo que fije su RCA o, si no lo fija, 24 horas para avisar a la SMA por el Sistema de Seguimiento Ambiental, según la Res. Ex. SMA 1.622/2026. Después debe completar la información y responder los requerimientos. En Los Bronces, según la SMA, la contingencia del 27 de noviembre se reportó el 29 y la rotura del clarificador recién el 3 de diciembre.</desc>
+  <rect width="900" height="430" fill="#1F2024"/>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#EEECE6">
+    <text x="40" y="56" font-size="27" font-weight="700">Hay 24 horas para avisar una contingencia a la SMA</text>
+    <text x="40" y="88" font-size="16" fill="#A6A39C">Plazo general de la Res. Ex. SMA 1.622/2026, salvo que la RCA fije otro.</text>
+  </g>
+  <g font-family="'Helvetica Neue', Arial, sans-serif" fill="#EEECE6">
+    <!-- eje: 0 h en x=70, 24 h en x=330; días después comprimidos -->
+    <rect x="70" y="170" width="350" height="14" fill="#EEECE6"/>
+    <line x1="420" y1="177" x2="830" y2="177" stroke="#EEECE6" stroke-width="1" stroke-dasharray="3 4"/>
+    <line x1="70" y1="160" x2="70" y2="194" stroke="#EEECE6" stroke-width="1.5"/>
+    <line x1="420" y1="160" x2="420" y2="194" stroke="#EEECE6" stroke-width="1.5"/>
+
+    <text x="70" y="150" font-size="13" font-weight="700" letter-spacing="1">HORA 0</text>
+    <text x="420" y="150" font-size="13" font-weight="700" letter-spacing="1" text-anchor="middle">24 HORAS</text>
+    <text x="830" y="150" font-size="13" font-weight="700" letter-spacing="1" text-anchor="end">DÍAS SIGUIENTES</text>
+
+    <g font-size="14">
+      <text x="70" y="222" font-weight="700">Se detecta el evento</text>
+      <text x="70" y="242" fill="#A6A39C">Alarma, corte de energía,</text>
+      <text x="70" y="260" fill="#A6A39C">rebalse. Se registra la hora.</text>
+
+      <text x="420" y="222" font-weight="700" text-anchor="middle">Aviso a la SMA</text>
+      <text x="420" y="242" fill="#A6A39C" text-anchor="middle">En el Sistema de Seguimiento</text>
+      <text x="420" y="260" fill="#A6A39C" text-anchor="middle">Ambiental, con lo que se sepa</text>
+
+      <text x="830" y="222" font-weight="700" text-anchor="end">Información completa</text>
+      <text x="830" y="242" fill="#A6A39C" text-anchor="end">Causa, caudales, mediciones,</text>
+      <text x="830" y="260" fill="#A6A39C" text-anchor="end">respuesta a requerimientos</text>
+    </g>
+
+    <!-- caso -->
+    <line x1="40" y1="300" x2="860" y2="300" stroke="#3A3C42"/>
+    <text x="40" y="330" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#E5604F">El cargo gravísimo de Los Bronces</text>
+    <text x="40" y="354" font-size="14" fill="#EEECE6">Según la SMA, la contingencia del 27 de noviembre se reportó el 29, y la rotura del clarificador de la planta</text>
+    <text x="40" y="374" font-size="14" fill="#EEECE6">de neutralización se informó el 3 de diciembre. La empresa sostiene que informó dentro de plazo.</text>
+    <text x="40" y="410" font-size="12.5" fill="#A6A39C">Fuente: Res. Ex. SMA 1.622/2026; SMA, formulación de cargos Rol D-310-2026. Infografía: SIMCII.</text>
+  </g>
+</svg>

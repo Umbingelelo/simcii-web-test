@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-labelledby="t d">
+  <title id="t">Manganeso en el río Mapocho frente al límite para riego</title>
+  <desc id="d">Muestras del 4 de diciembre de 2026 encargadas por el Gobierno de Santiago: 18,772 mg/L en El Arrayán, Lo Barnechea, casi 94 veces el límite de 0,20 mg/L de la NCh 1333 para riego, y 14,446 mg/L en el Parque de la Familia, Quinta Normal, unas 72 veces. El límite para agua potable (NCh 409) es 0,1 mg/L.</desc>
+  <rect width="900" height="520" fill="#1F2024"/>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#EEECE6">
+    <text x="40" y="56" font-size="27" font-weight="700">El Mapocho llegó a casi 94 veces</text>
+    <text x="40" y="90" font-size="27" font-weight="700">el límite de manganeso para riego</text>
+    <text x="40" y="122" font-size="16" fill="#A6A39C">Manganeso disuelto en el río, en miligramos por litro. Muestras del 4 de diciembre de 2026.</text>
+  </g>
+
+  <!-- escala: 0 a 20 mg/L = 0 a 760 px, x0 = 100 -->
+  <g font-family="'Helvetica Neue', Arial, sans-serif">
+    <!-- ejes de referencia -->
+
+    <!-- Lo Barnechea -->
+    <text x="100" y="178" font-size="15" font-weight="700" fill="#EEECE6">El Arrayán, Lo Barnechea</text>
+    <rect x="100" y="188" width="713.3" height="34" fill="#E5604F"/>
+    <text x="806" y="211" font-size="16" font-weight="700" fill="#1F2024" text-anchor="end">18,8</text>
+    <text x="100" y="242" font-size="13.5" fill="#A6A39C">Aguas arriba de Santiago, en la entrada del valle</text>
+
+    <!-- Quinta Normal -->
+    <text x="100" y="282" font-size="15" font-weight="700" fill="#EEECE6">Parque de la Familia, Quinta Normal</text>
+    <rect x="100" y="292" width="548.9" height="34" fill="#8A8780"/>
+    <text x="660" y="315" font-size="16" font-weight="700" fill="#EEECE6">14,4</text>
+    <text x="100" y="346" font-size="13.5" fill="#A6A39C">Río abajo, al poniente de Santiago</text>
+
+    <!-- límite de riego -->
+    <line x1="107.6" y1="184" x2="107.6" y2="226" stroke="#EEECE6" stroke-width="1" stroke-dasharray="2 3"/><line x1="107.6" y1="288" x2="107.6" y2="330" stroke="#EEECE6" stroke-width="1" stroke-dasharray="2 3"/><line x1="107.6" y1="362" x2="107.6" y2="392" stroke="#EEECE6" stroke-width="1" stroke-dasharray="2 3"/>
+    <path d="M108 386 L150 386" stroke="#EEECE6" stroke-width="0.8"/>
+    <text x="156" y="390" font-size="13.5" fill="#EEECE6">Límite para riego: <tspan font-weight="700">0,20 mg/L</tspan> (NCh 1333). Para agua potable es 0,1 mg/L (NCh 409).</text>
+
+    <!-- anotación -->
+    <path d="M813 228 L813 260 L760 260" stroke="#E5604F" stroke-width="0.8" fill="none"/>
+    <text x="754" y="264" font-size="13.5" fill="#E5604F" text-anchor="end" font-style="italic" font-family="Georgia, serif">94 veces el límite</text>
+
+    <line x1="40" y1="440" x2="860" y2="440" stroke="#3A3C42"/>
+    <text x="40" y="466" font-size="12.5" fill="#A6A39C">Son mediciones del agua del río, que usan los canales de riego. Aguas Andinas dejó de captar desde el Mapocho en seis plantas de Aguas Cordillera.</text>
+    <text x="40" y="492" font-size="12.5" fill="#A6A39C">Fuente: Gobierno de Santiago (informe del 15-dic-2026); NCh 1333 y NCh 409. Infografía: SIMCII.</text>
+  </g>
+</svg>

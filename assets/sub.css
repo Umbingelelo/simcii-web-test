@@ -90,6 +90,18 @@ img { max-width: 100%; height: auto; display: block; }
 .page-hero { margin: 32px 0 8px; border: 1px solid var(--ln); border-radius: 2px; overflow: hidden; background: var(--sf); aspect-ratio: 16 / 9; }
 .page-hero img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); }
 
+/* ---------- figuras de artículos (diagramas y fotos con crédito) ---------- */
+.fig { margin: 28px 0; }
+.fig img { width: 100%; border: 1px solid var(--ln); border-radius: 2px; background: var(--bg); }
+.fig figcaption { margin-top: 10px; font-size: 13px; line-height: 1.45; color: var(--mu); max-width: 68ch; }
+.fig figcaption a { color: var(--mu); }
+.fig-ancho { width: min(1120px, calc(100vw - 48px)); position: relative; left: 50%; transform: translateX(-50%); }
+.fig-ancho figcaption { margin-left: max(0px, calc((100% - 772px) / 2)); }
+.fig-ancho a { display: block; cursor: zoom-in; }
+.nota-fecha { border-left: 2px solid var(--ac); padding: 4px 0 4px 16px; margin: 20px 0; font-size: 15px; }
+.page-main .fuentes { font-size: 14px; gap: 4px; }
+.page-main .fuentes a { word-break: break-word; }
+
 /* ---------- demo ---------- */
 .page-cta { background: var(--sf); border: 1px solid var(--ln); border-radius: 2px; padding: clamp(28px, 4vw, 44px); margin-top: 64px; }
 .page-cta h2 { margin-bottom: 8px; }

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-labelledby="t d">
+  <title id="t">Etapas del procedimiento sancionatorio de la SMA y en qué etapa está el caso Los Bronces</title>
+  <desc id="d">Cinco etapas: fiscalización o denuncia; medidas provisionales, que para detener una faena requieren autorización del Tribunal Ambiental; formulación de cargos; descargos en 15 días hábiles o programa de cumplimiento en 10; y resolución de la SMA, reclamable ante el Tribunal Ambiental. En el caso Los Bronces, la SMA formuló cargos el 17 de diciembre de 2026 y el Tribunal Ambiental autorizó el 19 una paralización de 10 días.</desc>
+  <rect width="900" height="500" fill="#1F2024"/>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#EEECE6">
+    <text x="40" y="56" font-size="27" font-weight="700">Del hallazgo a la resolución de la SMA</text>
+    <text x="40" y="88" font-size="16" fill="#A6A39C">Procedimiento sancionatorio según la ley orgánica de la Superintendencia del Medio Ambiente.</text>
+  </g>
+  <g font-family="'Helvetica Neue', Arial, sans-serif" fill="#EEECE6">
+    <line x1="100" y1="220" x2="800" y2="220" stroke="#EEECE6" stroke-width="1.5"/>
+    <line x1="100" y1="220" x2="450" y2="220" stroke="#E5604F" stroke-width="5"/>
+    <circle cx="100" cy="220" r="7" fill="#E5604F"/>
+    <circle cx="275" cy="220" r="7" fill="#E5604F"/>
+    <circle cx="450" cy="220" r="7" fill="#E5604F"/>
+    <circle cx="625" cy="220" r="7" fill="#1F2024" stroke="#EEECE6" stroke-width="1.5"/>
+    <circle cx="800" cy="220" r="7" fill="#1F2024" stroke="#EEECE6" stroke-width="1.5"/>
+
+    <g font-size="15" font-weight="700" text-anchor="middle">
+      <text x="100" y="260">Fiscalización</text>
+      <text x="275" y="260">Medidas provisionales</text>
+      <text x="450" y="260">Cargos</text>
+      <text x="625" y="260">Descargos</text>
+      <text x="800" y="260">Resolución</text>
+    </g>
+    <g font-size="13" fill="#A6A39C" text-anchor="middle">
+      <text x="100" y="282">Inspección, denuncia</text>
+      <text x="100" y="300">o reporte del titular</text>
+      <text x="275" y="282">Hasta 30 días, renovables.</text>
+      <text x="275" y="300">Detener una faena exige</text>
+      <text x="275" y="318">permiso del Tribunal</text>
+      <text x="275" y="336">Ambiental (art. 48)</text>
+      <text x="450" y="282">Hechos imputados y</text>
+      <text x="450" y="300">gravedad preliminar</text>
+      <text x="450" y="318">(art. 49)</text>
+      <text x="625" y="282">15 días hábiles, o 10</text>
+      <text x="625" y="300">para un programa de</text>
+      <text x="625" y="318">cumplimiento</text>
+      <text x="625" y="336">(arts. 42 y 49)</text>
+      <text x="800" y="282">Multa, clausura,</text>
+      <text x="800" y="300">revocación de la RCA</text>
+      <text x="800" y="318">o absolución</text>
+    </g>
+
+    <path d="M450 208 L450 168 L470 168" stroke="#E5604F" stroke-width="0.8" fill="none"/>
+    <g font-family="Georgia, serif" font-style="italic" font-size="15" fill="#E5604F">
+      <text x="476" y="146">Los Bronces: cargos el 17-dic;</text>
+      <text x="476" y="166">el Tribunal autorizó el 19-dic</text>
+      <text x="476" y="186">una paralización de 10 días</text>
+    </g>
+
+    <line x1="40" y1="384" x2="860" y2="384" stroke="#3A3C42"/>
+    <text x="40" y="410" font-size="12.5" fill="#A6A39C">Multas máximas (art. 39): gravísima, hasta 10.000 UTA; grave, hasta 5.000 UTA; leve, hasta 1.000 UTA.</text>
+    <text x="40" y="430" font-size="12.5" fill="#A6A39C">La resolución puede reclamarse ante el Tribunal Ambiental. Quien presentó un programa de cumplimiento en los</text>
+    <text x="40" y="450" font-size="12.5" fill="#A6A39C">últimos tres años no puede proponer otro, salvo por infracciones leves.</text>
+    <text x="40" y="478" font-size="12.5" fill="#A6A39C">Fuente: Ley Orgánica de la SMA (BCN); SMA, Rol D-310-2026; Segundo Tribunal Ambiental, S-87-2026. Infografía: SIMCII.</text>
+  </g>
+</svg>
